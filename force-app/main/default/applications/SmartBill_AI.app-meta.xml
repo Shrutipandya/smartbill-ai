@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <defaultLandingTab>SmartBill_Dashboard</defaultLandingTab>
+    <description>Agentforce-powered invoice management for finance users.</description>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <label>SmartBill AI</label>
+    <navType>Standard</navType>
+    <tabs>SmartBill_Dashboard</tabs>
+    <tabs>Invoice__c</tabs>
+    <tabs>Payment__c</tabs>
+    <tabs>Payment_Reminder__c</tabs>
+    <uiType>Lightning</uiType>
+</CustomApplication>

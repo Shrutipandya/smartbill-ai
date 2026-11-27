@@ -1,0 +1,118 @@
+<template>
+    <lightning-card title="SmartBill AI – Invoice Dashboard" icon-name="standard:currency">
+        <lightning-button-icon
+            slot="actions"
+            icon-name="utility:refresh"
+            alternative-text="Refresh dashboard"
+            title="Refresh"
+            onclick={handleRefresh}
+        ></lightning-button-icon>
+
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <template lwc:if={isLoading}>
+                <div class="slds-is-relative slds-p-around_xx-large">
+                    <lightning-spinner alternative-text="Loading dashboard" size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <template lwc:elseif={errorMessage}>
+                <div class="slds-text-color_error slds-p-around_medium" role="alert">{errorMessage}</div>
+            </template>
+
+            <template lwc:elseif={data}>
+                <!-- KPI cards -->
+                <div class="slds-grid slds-wrap slds-gutters_x-small slds-m-bottom_medium">
+                    <template for:each={kpiCards} for:item="kpi">
+                        <div key={kpi.key} class="slds-col slds-size_1-of-2 slds-medium-size_1-of-5 slds-p-bottom_x-small">
+                            <div class="kpi-card slds-box slds-box_x-small">
+                                <div class="slds-text-title_caps slds-text-color_weak">{kpi.label}</div>
+                                <div class={kpi.valueClass}>
+                                    <template lwc:if={kpi.isCurrency}>
+                                        <lightning-formatted-number
+                                            value={kpi.value}
+                                            format-style="currency"
+                                            currency-code={currencyCode}
+                                        ></lightning-formatted-number>
+                                    </template>
+                                    <template lwc:else>
+                                        <lightning-formatted-number value={kpi.value}></lightning-formatted-number>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <template lwc:if={data.truncated}>
+                    <p class="slds-text-color_weak slds-m-bottom_small">
+                        Metrics cover the first 500 invoices you can access, ordered by due date.
+                    </p>
+                </template>
+
+                <!-- Invoice table -->
+                <h3 class="slds-text-heading_small slds-m-bottom_x-small">Invoices</h3>
+                <div class="slds-grid slds-wrap slds-gutters_x-small slds-m-bottom_x-small">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-3">
+                        <lightning-input
+                            type="search"
+                            label="Search invoice or customer"
+                            variant="label-hidden"
+                            placeholder="Search invoice or customer"
+                            onchange={handleSearch}
+                        ></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                        <lightning-combobox
+                            label="Filter"
+                            variant="label-hidden"
+                            value={statusFilter}
+                            options={filterOptions}
+                            onchange={handleFilter}
+                        ></lightning-combobox>
+                    </div>
+                </div>
+                <template lwc:if={hasInvoices}>
+                    <lightning-datatable
+                        key-field="id"
+                        data={filteredInvoices}
+                        columns={invoiceColumns}
+                        hide-checkbox-column
+                    ></lightning-datatable>
+                </template>
+                <template lwc:else>
+                    <div class="slds-text-color_weak slds-p-vertical_medium">No invoices match the current view.</div>
+                </template>
+
+                <!-- Recent payments -->
+                <h3 class="slds-text-heading_small slds-m-top_large slds-m-bottom_x-small">Recent successful payments</h3>
+                <template lwc:if={hasPayments}>
+                    <lightning-datatable
+                        key-field="id"
+                        data={data.recentPayments}
+                        columns={paymentColumns}
+                        hide-checkbox-column
+                    ></lightning-datatable>
+                </template>
+                <template lwc:else>
+                    <div class="slds-text-color_weak">No successful payments yet.</div>
+                </template>
+
+                <!-- Agent entry point -->
+                <div class="slds-box slds-m-top_large agent-hint">
+                    <div class="slds-text-heading_small">
+                        <lightning-icon icon-name="utility:einstein" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                        Ask the Invoice Assistant
+                    </div>
+                    <p class="slds-m-top_x-small">
+                        Open the Agentforce panel from the header and try:
+                    </p>
+                    <ul class="slds-list_dotted">
+                        <li>Show overdue invoices for ABC Technologies</li>
+                        <li>What is the total outstanding amount for ABC Technologies?</li>
+                        <li>Generate a draft payment reminder for INV-1001</li>
+                    </ul>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

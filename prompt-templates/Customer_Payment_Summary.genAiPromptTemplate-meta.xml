@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  BEST-EFFORT metadata. Prompt template metadata varies by release, so this file is NOT inside force-app
+  and is not deployed by default. To try it:
+    1. copy it to force-app/main/default/genAiPromptTemplates/
+    2. sf project deploy start --source-dir force-app/main/default/genAiPromptTemplates
+  If the deploy is rejected, create the template in the UI instead (steps in README.md, section 4).
+-->
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Summarizes verified customer invoice and payment facts for finance users.</description>
+    <developerName>Customer_Payment_Summary</developerName>
+    <masterLabel>Customer Payment Summary</masterLabel>
+    <templateVersions>
+        <content>You are preparing a factual payment summary for a finance user.
+
+Customer: {!$Input:customerName}
+Reporting period: {!$Input:reportingPeriod}
+
+Verified Salesforce data (already calculated; do not recalculate):
+{!$Input:verifiedFacts}
+
+Rules:
+- Use only the supplied Salesforce data.
+- Do not invent or infer missing amounts, dates, or payment events.
+- Do not recalculate totals; use the provided calculated values exactly.
+- Mention the selected reporting period.
+- Clearly distinguish overdue balances from all outstanding balances.
+- Only Successful payments count as collected. Do not describe Failed or Pending payments as received.
+- If data appears incomplete, state that the summary may be incomplete.
+- Write a concise, neutral summary (under 200 words), then list recommended follow-up items as suggestions, not as guaranteed predictions.</content>
+        <inputs>
+            <apiName>customerName</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>customerName</masterLabel>
+            <referenceName>Input:customerName</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>reportingPeriod</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>reportingPeriod</masterLabel>
+            <referenceName>Input:reportingPeriod</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>verifiedFacts</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>verifiedFacts</masterLabel>
+            <referenceName>Input:verifiedFacts</referenceName>
+            <required>true</required>
+        </inputs>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>smartbill_v1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

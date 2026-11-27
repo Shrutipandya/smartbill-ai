@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Invoice_Amount_Not_Negative</fullName>
+    <active>true</active>
+    <description>Invoice amount cannot be negative.</description>
+    <errorConditionFormula>Invoice_Amount__c &lt; 0</errorConditionFormula>
+    <errorDisplayField>Invoice_Amount__c</errorDisplayField>
+    <errorMessage>Invoice Amount cannot be negative.</errorMessage>
+</ValidationRule>

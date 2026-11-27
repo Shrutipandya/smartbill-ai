@@ -1,0 +1,15 @@
+.kpi-card {
+    background: var(--slds-g-color-neutral-base-100, #ffffff);
+    height: 100%;
+}
+.kpi-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+.kpi-value-alert {
+    color: var(--slds-g-color-error-base-40, #ba0517);
+}
+.agent-hint {
+    background: var(--slds-g-color-neutral-base-95, #f3f3f3);
+}
